@@ -1,0 +1,37 @@
+<p>todos works!</p>
+<!-- <p>{{todoItems()[1].title}}</p> -->
+<!-- <p *ngFor="let todo of todoItems()">{{ todo.title }}</p> -->
+<!-- <p *ngFor="let todo of todoItems()">
+  ID: {{ todo.id }} |
+  User: {{ todo.userId }} |
+  Title: {{ todo.title }} |
+  Completed: {{ todo.completed }}
+</p> -->
+<h3> Todo list</h3>
+
+<p *ngIf="todoItems().length === 0">Loading...</p>
+
+<form>
+<label>
+    Filter todos
+</label>
+
+<input
+  type="text"
+  placeholder="Search Todos"
+  [value]="searchTerm()"
+  (input)="searchTerm.set($any($event.target).value)"
+/>
+
+
+</form>
+
+<app-todo-items
+  *ngFor="let todo of (todoItems() | filterTodos: searchTerm())"
+   <!-- parent to child data flow -->
+  [todo]="todo" 
+  <!-- child to parent event flow -->
+  (todoToggled)="updateTodoItem($event)" 
+>
+</app-todo-items>
+

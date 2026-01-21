@@ -1,0 +1,6 @@
+<li appHighlightCompletedTodo [isCompleted]="todo.completed" class="todos_items"
+    (change)="onToggle()"
+>
+    <input id ="todo-{{todo.id}}" type = "checkbox" [checked]="todo.completed"/>
+    <label for="todo-{{todo.id}}">{{todo.title}}</label>
+</li>
